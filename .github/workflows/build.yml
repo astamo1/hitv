@@ -54,8 +54,17 @@ jobs:
             exit 1
           fi
           while IFS= read -r artifact; do cp "$artifact" "$GITHUB_WORKSPACE/builds/"; done <<< "$artifacts"
-          cp build/plugins.json $GITHUB_WORKSPACE/builds/repo.json
           cp build/plugins.json $GITHUB_WORKSPACE/builds/plugins.json
+          cat > $GITHUB_WORKSPACE/builds/repo.json <<EOF
+          {
+            "name": "HiTV",
+            "description": "HiTV CloudStream plugin repository",
+            "manifestVersion": 1,
+            "pluginLists": [
+              "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/builds/plugins.json"
+            ]
+          }
+          EOF
 
       - name: Push builds
         run: |
