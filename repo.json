@@ -1,23 +1,8 @@
-[
-    {
-        "iconUrl": "https://hitvweb.org/favicon.ico",
-        "fileHash": "sha256-13922f18e62955d0552e0a02dd91479a23e3d5a648ed5270a6f7a5f150d21c43",
-        "apiVersion": 1,
-        "repositoryUrl": "https://github.com/astamo1/hitv",
-        "fileSize": 20163,
-        "status": 1,
-        "language": "en",
-        "authors": [
-            "hitv-cloudstream"
-        ],
-        "tvTypes": [
-            "Movie",
-            "TvSeries"
-        ],
-        "version": 1,
-        "internalName": "HiTV",
-        "description": "HiTV - K-Dramas, TV series, movies and anime (hitvweb.org)",
-        "url": "https://raw.githubusercontent.com/astamo1/hitv/builds/HiTV.cs3",
-        "name": "HiTV"
-    }
-]
+{
+  "name": "HiTV",
+  "description": "HiTV CloudStream plugin repository",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/astamo1/hitv/builds/plugins.json"
+  ]
+}
