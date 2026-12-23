@@ -1,10 +1,10 @@
 [
     {
         "iconUrl": "https://hitvweb.org/favicon.ico",
-        "fileHash": "sha256-66b9d847f9f5e68561f0425dcc7f2121076932a56539ccf932f3a3371b8787c6",
+        "fileHash": "sha256-dad184b63bcd57b5adf821ed05322eff1a2999ed4c894115fd30baa16fab6cf2",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/astamo1/hitv",
-        "fileSize": 27616,
+        "fileSize": 27751,
         "status": 1,
         "language": "en",
         "authors": [
@@ -14,7 +14,7 @@
             "Movie",
             "TvSeries"
         ],
-        "version": 5,
+        "version": 6,
         "internalName": "HiTV",
         "description": "HiTV - K-Dramas, TV series, movies and anime (hitvweb.org)",
         "url": "https://raw.githubusercontent.com/astamo1/hitv/builds/HiTV.cs3",
