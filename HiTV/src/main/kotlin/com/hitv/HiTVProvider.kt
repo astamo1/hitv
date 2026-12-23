@@ -147,7 +147,8 @@ class HiTVProvider : MainAPI() {
         }
 
         val slug = url.substringAfter("/title/").substringAfter("/").substringBefore("?").trimEnd('/')
-        val episodes = loadEpisodes(slug, poster)
+        val expectedEpisodeCount = extractEpisodeCount(pageText)
+        val episodes = loadEpisodes(slug, poster, expectedEpisodeCount)
 
         val res = newTvSeriesLoadResponse(name, url, TvType.TvSeries, episodes)
         res.posterUrl = poster
@@ -157,7 +158,16 @@ class HiTVProvider : MainAPI() {
         return res
     }
 
-    private suspend fun loadEpisodes(slug: String, poster: String?): List<Episode> {
+    private fun extractEpisodeCount(text: String): Int? {
+        return Regex("""\b(\d{1,3})\s+episodes?\b""", RegexOption.IGNORE_CASE)
+            .find(text)
+            ?.groupValues
+            ?.getOrNull(1)
+            ?.toIntOrNull()
+            ?.takeIf { it in 1..500 }
+    }
+
+    private suspend fun loadEpisodes(slug: String, poster: String?, expectedCount: Int?): List<Episode> {
         val seasons = findSeasons(slug)
         val episodes = ArrayList<Episode>()
 
@@ -186,7 +196,21 @@ class HiTVProvider : MainAPI() {
                 episodes.add(ep)
             }
         }
-        return episodes
+        if (episodes.isNotEmpty() || expectedCount == null) return episodes
+
+        // HiTV's current title page exposes the episode count, while its old
+        // /series/{slug}/season/{n} page route may return 404. Build the
+        // standard watch URLs so CloudStream can still display those episodes.
+        return (1..expectedCount).map { num ->
+            val watchUrl = "${mainUrl}watch/tv/$slug?episode=$num"
+            val episode = newEpisode(watchUrl)
+            episode.name = "Episode $num"
+            episode.season = 1
+            episode.episode = num
+            episode.posterUrl = poster
+            episode.data = watchUrl
+            episode
+        }
     }
 
     private suspend fun findSeasons(slug: String): List<Int> {

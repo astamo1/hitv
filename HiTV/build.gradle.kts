@@ -1,5 +1,5 @@
 // Use an integer for version numbers
-version = 1
+version = 2
 
 cloudstream {
     description = "HiTV - K-Dramas, TV series, movies and anime (hitvweb.org)"
