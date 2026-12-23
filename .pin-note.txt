@@ -1,3 +1,0 @@
-        // Exact JitPack build of recloudstream/gradle. A -SNAPSHOT lookup
-        // fails when JitPack is busy, so the resolved build is pinned.
-        classpath("com.github.recloudstream:gradle:-32895aedb6-1")

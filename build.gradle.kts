@@ -12,9 +12,9 @@ buildscript {
 
     dependencies {
         classpath("com.android.tools.build:gradle:8.7.3")
-        // Pinned commit of recloudstream/gradle. A -SNAPSHOT lookup fails when
-        // JitPack is busy, so the exact commit is used.
-        classpath("com.github.recloudstream:gradle:32895aedb6")
+        // Exact JitPack build of recloudstream/gradle. A -SNAPSHOT lookup
+        // fails when JitPack is busy, so the resolved build is pinned.
+        classpath("com.github.recloudstream:gradle:-32895aedb6-1")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.0")
     }
 }
