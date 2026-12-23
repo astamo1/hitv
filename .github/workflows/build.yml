@@ -55,7 +55,24 @@ jobs:
           fi
           while IFS= read -r artifact; do cp "$artifact" "$GITHUB_WORKSPACE/builds/"; done <<< "$artifacts"
           cp build/plugins.json $GITHUB_WORKSPACE/builds/plugins.json
-          cat > $GITHUB_WORKSPACE/builds/repo.json <<EOF
+
+      - name: Fix plugin hashes
+        run: |
+          cd $GITHUB_WORKSPACE/builds
+          python3 - <<'PY'
+          import hashlib, json, os
+          path = "plugins.json"
+          data = json.load(open(path))
+          for item in data:
+              name = item["url"].rsplit("/", 1)[-1]
+              if not os.path.exists(name):
+                  continue
+              blob = open(name, "rb").read()
+              item["fileHash"] = "sha256-" + hashlib.sha256(blob).hexdigest()
+              item["fileSize"] = len(blob)
+          json.dump(data, open(path, "w"), indent=4)
+          PY
+          cat > repo.json <<EOF
           {
             "name": "HiTV",
             "description": "HiTV CloudStream plugin repository",
