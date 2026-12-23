@@ -9,7 +9,6 @@ import com.lagradost.cloudstream3.SubtitleFile
 import com.lagradost.cloudstream3.TvType
 import com.lagradost.cloudstream3.app
 import com.lagradost.cloudstream3.mainPageOf
-import com.lagradost.cloudstream3.network.CloudflareKiller
 import com.lagradost.cloudstream3.newHomePageResponse
 import com.lagradost.cloudstream3.newMovieLoadResponse
 import com.lagradost.cloudstream3.newTvSeriesLoadResponse
@@ -25,6 +24,10 @@ class HiTVProvider : MainAPI() {
     override val supportedTypes = setOf(TvType.Movie, TvType.TvSeries, TvType.Anime)
     override var lang = "en"
     override val hasMainPage = true
+
+    // Video links are caught in a hidden WebView.
+    override val usesWebView = true
+    override val loadLinksTimeoutMs: Long? = 150_000L
 
     internal suspend fun fetchPage(url: String): String? =
         runCatching { app.get(url, interceptor = CloudflareInterceptor, referer = mainUrl).text }.getOrNull()
