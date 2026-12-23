@@ -120,7 +120,7 @@ internal suspend fun MainAPI.collectLinks(
     return any
 }
 
-private fun MainAPI.emitMedia(urls: Set<String>, callback: (ExtractorLink) -> Unit): Boolean {
+private suspend fun MainAPI.emitMedia(urls: Set<String>, callback: (ExtractorLink) -> Unit): Boolean {
     var any = false
     for (u in urls) {
         val type = if (u.lowercase().contains(".m3u8")) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO
