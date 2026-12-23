@@ -113,14 +113,25 @@ internal suspend fun MainAPI.collectLinks(
     // Nothing in the HTML, so run the real player in a hidden browser.
     val players = LinkedHashSet<String>()
     players.add(data)
-    embedUrls.take(3).forEach { players.add(it) }
+    // The site names the episode number in different ways.
+    if (data.contains("episode=")) {
+        players.add(data.replace("episode=", "ep="))
+    }
+    // Episode 1 plays on the plain page, with no query.
+    if (data.contains("episode=1") && !data.contains("season=")) {
+        players.add(data.substringBefore("?"))
+    }
+    embedUrls.take(2).forEach { players.add(it) }
     for (player in players) {
-        if (catchWithWebView(player, data, callback)) any = true
+        if (catchWithWebView(player, data, callback)) {
+            any = true
+            break
+        }
     }
     return any
 }
 
-private suspend fun MainAPI.emitMedia(urls: Set<String>, callback: (ExtractorLink) -> Unit): Boolean {
+internal suspend fun MainAPI.emitMedia(urls: Set<String>, callback: (ExtractorLink) -> Unit): Boolean {
     var any = false
     for (u in urls) {
         val type = if (u.lowercase().contains(".m3u8")) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO
@@ -145,7 +156,7 @@ private suspend fun MainAPI.catchWithWebView(
             userAgent = null,
             useOkhttp = false,
             script = CLICK_PLAY_SCRIPT,
-            timeout = 45_000L
+            timeout = 40_000L
         ).resolveUsingWebView(playerUrl, referer = referer).first
     }.getOrNull() ?: return false
 
